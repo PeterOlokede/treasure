@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peter Oluwasegun Olokede — Graphics Designer and Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --accent: #e8c97e;
+    --accent2: #c5a85a;
+    --text: #f0ede6;
+    --muted: #8a8782;
+    --border: rgba(232,201,126,0.15);
+    --card: #13131a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 8rem 3rem 4rem;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,201,126,0.07) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+  .hero-bg-circle.c2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,201,126,0.04) 0%, transparent 70%);
+    bottom: 0; left: -80px;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow span {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.75rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.75rem;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* AVATAR / RIGHT HERO */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  .avatar-frame {
+    position: relative;
+    width: 280px; height: 280px;
+  }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--accent);
+    opacity: 0.3;
+    user-select: none;
+  }
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    width: 280px;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .stat-box {
+    background: var(--card);
+    padding: 1rem 0.75rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-lbl {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--card);
+    padding: 2rem 1.75rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover { background: var(--bg3); }
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+  .service-desc {
+    font-size: 0.87rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  /* PLATFORMS */
+  .platforms-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .platform-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.25rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--text);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+  .platform-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .platform-pill .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* CASE STUDIES */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .case-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .case-card:hover { border-color: rgba(232,201,126,0.35); }
+  .case-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.65rem;
+    margin-bottom: 1rem;
+  }
+  .case-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+  }
+  .case-desc {
+    font-size: 0.87rem;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .case-metrics {
+    display: flex;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .metric-lbl {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+  .skill-pct {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .skill-bar {
+    height: 3px;
+    background: var(--bg3);
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  /* TESTIMONIALS */
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .test-card {
+    background: var(--card);
+    padding: 2rem 1.75rem;
+  }
+  .test-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .test-body {
+    font-size: 0.87rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .test-author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .test-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .test-role {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 380px;
+    margin-bottom: 2rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.87rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link .icon {
+    width: 32px; height: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-group label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input,
+  .form-group textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    padding: 0.8rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 100%;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+  .footer-social a {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .footer-social a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* DIVIDERS */
+  .full-bleed {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ANIMATE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .fade-up.d1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up.d2 { animation-delay: 0.25s; opacity: 0; }
+  .fade-up.d3 { animation-delay: 0.4s; opacity: 0; }
+  .fade-up.d4 { animation-delay: 0.55s; opacity: 0; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .contact-wrap { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">P.O.O</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow fade-up d1">
+        <span>Social Media Manager and Designer</span>
+      </div>
+      <h1 class="fade-up d2">
+        Crafting <em>stories</em><br>that move<br>people.
+      </h1>
+      <p class="hero-desc fade-up d3">
+        Hello, I'm Peter Oluwasegun Olokede — a strategic social media Strategist helping brands grow their digital presence, engage audiences, and convert followers into loyal customers.
+      </p>
+      <div class="hero-ctas fade-up d4">
+        <a href="#work" class="btn-primary">View My Work →</a>
+        <a href="#contact" class="btn-outline">Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up d3">
+      <div class="avatar-frame">
+        <div class="avatar-inner">
+          <span class="avatar-initials">POO</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-num">50+</span>
+          <span class="stat-lbl">Brands</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">5M+</span>
+          <span class="stat-lbl">Reach</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">4yr</span>
+          <span class="stat-lbl">Exp.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="full-bleed"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What I Do</div>
+  <h2>My <em>services</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <div class="service-title">Content Strategy</div>
+      <p class="service-desc">Building data-driven content calendars and narratives that align with brand voice, seasonal trends, and audience behavior patterns.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✍️</span>
+      <div class="service-title">Copywriting & Captions</div>
+      <p class="service-desc">Compelling copy that speaks your brand's language — from punchy Instagram captions to long-form LinkedIn thought leadership.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <div class="service-title">Analytics & Reporting</div>
+      <p class="service-desc">Translating raw social metrics into actionable insights. Monthly performance decks covering reach, engagement, and conversion rates.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <div class="service-title">Community Management</div>
+      <p class="service-desc">Real-time engagement, DM management, comment moderation, and crisis response that keeps your community healthy and growing.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📣</span>
+      <div class="service-title">Paid Social Campaigns</div>
+      <p class="service-desc">Meta Ads, TikTok Ads, and LinkedIn campaigns designed and optimised for ROI — from creative concepting to A/B testing and scaling.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤳</span>
+      <div class="service-title">Influencer Outreach</div>
+      <p class="service-desc">Identifying, vetting, and managing creator partnerships that authentically amplify your brand to the right audiences.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-bleed"></div>
+
+<!-- PLATFORMS -->
+<section>
+  <div class="section-tag">Expertise</div>
+  <h2>Platforms I <em>master</em></h2>
+  <div class="platforms-row">
+    <div class="platform-pill"><span class="dot"></span>Instagram</div>
+    <div class="platform-pill"><span class="dot"></span>TikTok</div>
+    <div class="platform-pill"><span class="dot"></span>Twitter / X</div>
+    <div class="platform-pill"><span class="dot"></span>LinkedIn</div>
+    <div class="platform-pill"><span class="dot"></span>Facebook</div>
+    <div class="platform-pill"><span class="dot"></span>YouTube Shorts</div>
+    <div class="platform-pill"><span class="dot"></span>Pinterest</div>
+    <div class="platform-pill"><span class="dot"></span>Threads</div>
+    <div class="platform-pill"><span class="dot"></span>Snapchat</div>
+    <div class="platform-pill"><span class="dot"></span>WhatsApp Business</div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-row">
+      <div class="skill-header"><span>Content Creation</span><span class="skill-pct">95%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-header"><span>Analytics & Data</span><span class="skill-pct">88%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-header"><span>Paid Advertising</span><span class="skill-pct">85%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-header"><span>Brand Strategy</span><span class="skill-pct">92%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-header"><span>SEO & Hashtag Research</span><span class="skill-pct">90%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-header"><span>Community Management</span><span class="skill-pct">97%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="full-bleed"></div>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="section-tag">Portfolio</div>
+  <h2>Selected <em>case studies</em></h2>
+  <div class="cases-grid">
+    <div class="case-card">
+      <div href="#fashion.html" class="case-tag">Fashion Brand · Instagram</div>
+      <div class="case-title">Growing a Lagos Fashion Label from Zero to Iconic</div>
+      <p class="case-desc">Rebuilt the brand's Instagram presence with a cohesive editorial aesthetic, influencer seeding strategy, and weekly Reels content that put them on the map in Nigeria's fashion conversation.</p>
+      <div class="case-metrics">
+        <div class="metric"><span class="metric-val">320%</span><span class="metric-lbl">Follower growth</span></div>
+        <div class="metric"><span class="metric-val">8.4%</span><span class="metric-lbl">Engagement rate</span></div>
+        <div class="metric"><span class="metric-val">12×</span><span class="metric-lbl">Website clicks</span></div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag">Fintech Startup · LinkedIn + Twitter</div>
+      <div class="case-title">Positioning a Fintech as Africa's Trusted Voice</div>
+      <p class="case-desc">Developed a thought leadership content engine for the founders, paired with a community-first Twitter strategy that sparked conversations and drove qualified B2B leads.</p>
+      <div class="case-metrics">
+        <div class="metric"><span class="metric-val">180%</span><span class="metric-lbl">LinkedIn reach</span></div>
+        <div class="metric"><span class="metric-val">2.3K</span><span class="metric-lbl">New followers/mo</span></div>
+        <div class="metric"><span class="metric-val">45</span><span class="metric-lbl">Qualified leads</span></div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag">Food & Beverage · TikTok</div>
+      <div class="case-title">Turning a Local Restaurant into a Viral TikTok Sensation</div>
+      <p class="case-desc">Conceptualised a behind-the-scenes chef content series and food ASMR formats that consistently hit the FYP, driving queues out the door every weekend.</p>
+      <div class="case-metrics">
+        <div class="metric"><span class="metric-val">4.2M</span><span class="metric-lbl">TikTok views</span></div>
+        <div class="metric"><span class="metric-val">67K</span><span class="metric-lbl">New followers</span></div>
+        <div class="metric"><span class="metric-val">300%</span><span class="metric-lbl">Foot traffic up</span></div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-tag">E-commerce · Meta Ads + Instagram</div>
+      <div class="case-title">Scaling an Online Beauty Store with Paid Social</div>
+      <p class="case-desc">Launched and managed a full-funnel Meta Ads campaign alongside organic content, achieving a 4.8× ROAS within 60 days for a beauty e-commerce brand targeting West African consumers.</p>
+      <div class="case-metrics">
+        <div class="metric"><span class="metric-val">4.8×</span><span class="metric-lbl">ROAS</span></div>
+        <div class="metric"><span class="metric-val">₦12M</span><span class="metric-lbl">Revenue driven</span></div>
+        <div class="metric"><span class="metric-val">60 days</span><span class="metric-lbl">Timeframe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-bleed"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About Me</div>
+  <h2>The story <em>behind</em> the strategy</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+    <div>
+      <p style="font-size: 1rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.25rem;">
+        I'm Peter Oluwasegun Olokede — a social media strategist who believes great brands aren't just built on products, but on conversations, communities, and consistent storytelling.
+      </p>
+      <p style="font-size: 1rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.25rem;">
+        Based in Nigeria, I've spent years helping startups, SMEs, and established brands across Africa and beyond cut through the digital noise and build audiences that actually care.
+      </p>
+      <p style="font-size: 1rem; line-height: 1.9; color: var(--muted);">
+        My approach fuses creative instinct with analytical rigour — every post has a purpose, every campaign has a goal, and every metric tells a story I'm obsessed with improving.
+      </p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <div style="background: var(--card); border: 1px solid var(--border); padding: 1.25rem 1.5rem; border-left: 2px solid var(--accent);">
+        <div style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;">Tools & Software</div>
+        <div style="font-size: 0.87rem; color: var(--muted); line-height: 1.7;">Hootsuite · Buffer · Canva Pro · CapCut · Meta Business Suite · Sprout Social · Notion · Google Analytics · Later</div>
+      </div>
+      <div style="background: var(--card); border: 1px solid var(--border); padding: 1.25rem 1.5rem; border-left: 2px solid var(--accent);">
+        <div style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;">Industries Served</div>
+        <div style="font-size: 0.87rem; color: var(--muted); line-height: 1.7;">Fashion · Fintech · Food & Beverage · Real Estate · Beauty · Health & Wellness · NGOs · Hospitality</div>
+      </div>
+      <div style="background: var(--card); border: 1px solid var(--border); padding: 1.25rem 1.5rem; border-left: 2px solid var(--accent);">
+        <div style="font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;">Availability</div>
+        <div style="font-size: 0.87rem; color: var(--muted); line-height: 1.7;">Open to freelance contracts, retainer arrangements, and full-time remote roles. Response within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-bleed"></div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-tag">Social Proof</div>
+  <h2>What clients <em>say</em></h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-body">Peter completely transformed how we show up online. In three months, our Instagram went from a ghost town to our biggest source of walk-in customers. He just gets it.</p>
+      <div class="test-author">
+        <span class="test-name">Amaka Okonkwo</span>
+        <span class="test-role">CEO, Spice & Soul Restaurant, Lagos</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-body">Working with Peter was a turning point for our startup. His LinkedIn strategy single-handedly opened doors to investors and enterprise clients we'd been chasing for months.</p>
+      <div class="test-author">
+        <span class="test-name">Winner Olokede</span>
+        <span class="test-role">Founder, Stratos Ventures</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-body">The ROAS we achieved with Peter was beyond anything we expected. He's not just a social media manager — he's a growth strategist who happens to be brilliant at content.</p>
+      <div class="test-author">
+        <span class="test-name">Olokede Winner</span>
+        <span class="test-role">Founder, Stratos Enterprises</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-bleed"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2>Let's build something <em>great</em></h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p>Whether you need a full social media overhaul, a campaign design or team for a product launch, or just someone to finally make your brand feel alive online, I'd love to hear about your goals.</p>
+      <div class="contact-links">
+        <a href="mailto:peterolokede437@gmail.com" class="contact-link">
+          <span class="icon">✉</span>
+          peter.olokede@email.com
+        </a>
+        <a href="tel:+2348000000000" class="contact-link">
+          <span class="icon">☎</span>
+          +234 915 066 4377
+        </a>
+        <a href="#" class="contact-link">
+          <span class="icon">in</span>
+          https://www.linkedin.com/in/olokede-peter-372903324
+        </a>
+        <a href="#" class="contact-link">
+          <span class="icon">𝕏</span>
+          @PeterOlokede
+        </a>
+        <a href="#" class="contact-link">
+          <span class="icon">📍</span>
+           Lagos State, Nigeria
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Emeka Abdullahi Adebayo">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@company.com">
+      </div>
+      <div class="form-group">
+        <label>Project Type</label>
+        <input type="text" placeholder="e.g. Design, Monthly retainer, Campaign management...">
+      </div>
+      <div class="form-group">
+        <label>Tell me about your brand</label>
+        <textarea rows="4" placeholder="What are you building, and how can I help?"></textarea>
+      </div>
+      <button class="btn-primary" style="width: fit-content; cursor: pointer; border: none; font-size: 0.82rem;">Send Message →</button>
+    </div>
+  </div>
+</section>
+<section id=""
+<footer>
+  <div class="footer-brand">Peter Oluwasegun Olokede</div>
+  <span class="footer-copy">© 2025 · Social Media Specialist · Lagos, Nigeria</span>
+  <div class="footer-social">
+    <a href="#">in</a>
+    <a href="#">𝕏</a>
+    <a href="#">IG</a>
+  </div>
+</footer>
+
+</body>
+</html>
+  
